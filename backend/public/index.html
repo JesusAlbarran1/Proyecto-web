@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario| Dashboard</title>
+    <meta name="description" content="Sistema de gestión de inventario de equipos moderno y eficiente.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Menú Lateral (Sidebar) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">                        
+                <div class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM12 13.94L5 10l7-3.94L19 10l-7 3.94z"></path></svg>
+                    <h1>Inventario Pro</h1>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"></path></svg>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-link">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                    Responsables
+                </a>
+                <a href="#" class="nav-link">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"></path></svg>
+                    Estadísticas
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="theme-switcher">
+                    <span>Modo Oscuro</span>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <div class="main-content">
+            <header class="app-header">
+                <button id="menu-toggle" class="menu-btn">
+                    <svg viewBox="0 0 24 24"><path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z"></path></svg>
+                </button>
+                <div class="header-actions">
+                    <button id="export-btn" class="action-btn">
+                        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Exportar a CSV
+                    </button>
+                </div>
+            </header>
+
+            <main class="app-main">
+                <section class="hub-control card">
+                    <h2>Añadir Nuevo Equipo</h2>
+                    <form id="inventory-form">
+                        <div class="form-grid">
+                            <div class="form-group"><label for="puesto">N° de Puesto</label><input type="text" id="puesto" required></div>
+                            <div class="form-group"><label for="equipo">Tipo de Equipo</label><input type="text" id="equipo" placeholder="Ej: PC, Laptop, Impresora" required></div>
+                            <div class="form-group"><label for="bien">N° de Bien</label><input type="text" id="bien" required></div>
+                            <div class="form-group"><label for="modelo">Modelo</label><input type="text" id="modelo" required></div>
+                            <div class="form-group"><label for="serial">Serial</label><input type="text" id="serial" required></div>
+                            <div class="form-group"><label for="marca">Marca</label><input type="text" id="marca" required></div>
+                            <div class="form-group"><label for="ip">Dirección IP</label><input type="text" id="ip"></div>
+                            <div class="form-group"><label for="mac">Dirección MAC</label><input type="text" id="mac"></div>
+                            
+                            <div class="form-group">
+                                <label for="disco">Disco Duro</label>
+                                <input list="discos-list" type="text" id="disco" placeholder="Selecciona o escribe">
+                                <datalist id="discos-list">
+                                    <option value="256GB SSD"></option><option value="512GB SSD"></option><option value="1TB SSD"></option><option value="1TB HDD"></option><option value="2TB HDD"></option>
+                                </datalist>
+                            </div>
+                            <div class="form-group">
+                                <label for="ram">Memoria RAM</label>
+                                <input list="ram-list" type="text" id="ram" placeholder="Selecciona o escribe">
+                                <datalist id="ram-list">
+                                    <option value="4GB RAM"></option><option value="8GB RAM"></option><option value="16GB RAM"></option><option value="32GB RAM"></option><option value="64GB RAM"></option>
+                                </datalist>
+                            </div>
+                            <div class="form-group">
+                                <label for="responsable">Responsable (Gerencia)</label>
+                                <input list="responsables-list" type="text" id="responsable" placeholder="Selecciona o escribe" required>
+                                <datalist id="responsables-list">
+                                    <option value="Tecnología de la Información"></option><option value="Recursos Humanos"></option><option value="Finanzas y Contabilidad"></option><option value="Logística y Almacén"></option><option value="Presidencia"></option><option value="Consultoría Jurídica"></option>
+                                </datalist>
+                            </div>
+                        </div>
+                        <button type="submit" id="add-btn" class="btn-primary">Añadir Equipo</button>
+                    </form>
+                </section>
+
+                <section class="inventory-display card">
+                    <h2>Registro de Equipos</h2>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>N°</th><th>Puesto</th><th>Equipo</th><th>N° Bien</th><th>Modelo</th><th>Marca</th><th>Responsable</th><th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-body">
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="delete-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Confirmar Eliminación</h3>
+            <p>¿Estás seguro de que deseas eliminar este registro? Esta acción no se puede deshacer.</p>
+            <div class="modal-actions">
+                <button id="cancel-delete-btn" class="btn-secondary">Cancelar</button>
+                <button id="confirm-delete-btn" class="btn-danger">Eliminar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
